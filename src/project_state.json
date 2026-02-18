@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Android app that accepts a URL and generates SEO-optimized branded content for the Shyla (شایلا) website, considering competitors’ prices, and prepares the content for easy use within the Digify (دیجی فای) site builder free panel workflow.",
+  "architectural_notes": [
+    "Target platform: Android app.",
+    "Content generation should be SEO-focused and branded for Shyla (شایلا).",
+    "Workflow should be compatible with managing/publishing content via Digify (دیجی فای) site builder free panel (constraints may apply)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-responsive-web-app-mobile-first-that-lets-a-user-start-a-new-content-project-by-entering-a-target-page-url-for-the-shyla-website-and-optional-notes-product-service-name-target-city-market-primary-keyword-secondary-keywords",
+      "title": "Create a responsive web app (mobile-first) that lets a user start a new content project by entering a target page URL for the Shyla (شایلا) website and optional notes (product/service name, target city/market, primary keyword, secondary keywords).",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-content-ingestion-step-for-the-provided-url-attempt-to-retrieve-and-extract-readable-text-metadata-in-the-browser-if-fetching-is-blocked-e-g-cors-or-fails-provide-a-manual-fallback-where-the-user-can-paste-the-page-text-html-and-key-page-elements-title-headings-product-specs",
+      "title": "Implement a content ingestion step for the provided URL: attempt to retrieve and extract readable text/metadata in the browser; if fetching is blocked (e.g., CORS) or fails, provide a manual fallback where the user can paste the page text/HTML and key page elements (title, headings, product specs).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-competitor-pricing-inputs-to-each-project-allow-the-user-to-enter-multiple-competitors-name-url-optional-price-currency-notes-provide-simple-comparisons-min-avg-max-and-a-suggested-price-range-and-positioning-note-that-can-be-used-in-the-generated-copy",
+      "title": "Add competitor pricing inputs to each project: allow the user to enter multiple competitors (name, URL optional, price, currency, notes). Provide simple comparisons (min/avg/max) and a suggested price range and positioning note that can be used in the generated copy.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-shyla-branded-seo-oriented-content-deliverables-for-each-project-using-deterministic-templates-and-user-inputs-no-external-ai-services-seo-title-options-meta-description-options-h1-h2-outline-product-service-description-features-benefits-bullets-faqs-and-a-json-ld-schema-block-product-or-service-depending-on-a-user-toggle-all-generated-text-must-be-in-the-shyla-brand-voice-configured-in-the-project-settings",
+      "title": "Generate Shyla-branded, SEO-oriented content deliverables for each project using deterministic templates and user inputs (no external AI services): SEO title options, meta description options, H1/H2 outline, product/service description, features/benefits bullets, FAQs, and a JSON-LD schema block (Product or Service depending on a user toggle). All generated text must be in the Shyla brand voice configured in the project settings.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-digify-free-panel-friendly-export-formats-1-clean-html-blocks-for-title-sections-2-markdown-and-3-plain-text-include-one-click-copy-buttons-per-block-and-an-export-package-view-that-lists-exactly-what-to-paste-into-digify-fields-page-title-meta-description-main-content-faq",
+      "title": "Provide Digify (دیجی فای) free-panel friendly export formats: (1) clean HTML blocks for title/sections, (2) Markdown, and (3) plain text. Include one-click copy buttons per block and an “Export Package” view that lists exactly what to paste into Digify fields (Page Title, Meta Description, Main Content, FAQ).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-internet-identity-sign-in-to-associate-saved-projects-with-a-user-principal-and-gate-project-persistence-behind-authentication-read-only-demo-mode-allowed-without-saving",
+      "title": "Add Internet Identity sign-in to associate saved projects with a user principal, and gate project persistence behind authentication (read-only demo mode allowed without saving).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-define-and-apply-a-coherent-visual-theme-suitable-for-a-professional-content-seo-tool-avoid-blue-purple-typography-hierarchy-spacing-and-a-warm-neutral-palette-e-g-sand-ivory-background-charcoal-text-muted-accent-apply-consistently-across-all-screens-and-components",
+      "title": "Define and apply a coherent visual theme suitable for a professional content/SEO tool (avoid blue/purple): typography hierarchy, spacing, and a warm neutral palette (e.g., sand/ivory background, charcoal text, muted accent). Apply consistently across all screens and components.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Build an Android app that takes a URL and generates SEO-optimized, Shyla-branded site content using competitor price considerations, prepared for use with the Digify site builder (free panel).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Persist projects and generated outputs in the Motoko backend so users can return later: store project metadata, ingestion text, competitor entries, brand settings, generated deliverables, and timestamps. Support listing projects, viewing a project, updating inputs, and regenerating outputs.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Shyla-branded SEO content generator app (URL-based project workflow)",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

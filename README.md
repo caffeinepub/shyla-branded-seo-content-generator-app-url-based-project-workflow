@@ -1,2 +1,3 @@
-# shyla-branded-seo-content-generator-app-url-based-project-workflow
-Exported from Caffeine project: Shyla-branded SEO content generator app (URL-based project workflow)
+## Shyla-branded SEO content generator app (URL-based project workflow)
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

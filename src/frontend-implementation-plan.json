@@ -1,0 +1,248 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Shyla SEO Content Generator (URL-based Projects) — Frontend Plan",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Mobile-first project start flow with URL + optional notes and a clear Create Project action.",
+      "acceptanceCriteria": [
+        "The home screen includes a URL input, basic project fields, and a clear “Create Project” action.",
+        "The UI works on small screens (Android-sized) without horizontal scrolling."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the main app shell and the initial “New Project” screen (URL + optional notes fields) with a primary “Create Project” action; ensure layout is mobile-first and responsive. Use shadcn-ui form primitives (e.g., Button/Input/Textarea/Card) to standardize UI. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/types.ts",
+          "operation": "create",
+          "description": "Define frontend project types for draft inputs (URL, notes fields, timestamps) and UI state used by the New Project flow."
+        },
+        {
+          "path": "frontend/src/features/projects/NewProjectForm.tsx",
+          "operation": "create",
+          "description": "Implement the reusable New Project form component used on the home screen, including validation for URL format and required/optional fields. Use shadcn-ui components for consistent styling. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "In-browser URL ingestion with status UI and manual paste fallback; record ingestion source per project.",
+      "acceptanceCriteria": [
+        "When the user provides a URL, the app shows an ingestion status (success/failure).",
+        "If ingestion fails, the app prompts for manual paste and the project can continue using pasted content.",
+        "The saved project clearly records whether content came from URL fetch or manual paste."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/ingestion/ingestFromUrl.ts",
+          "operation": "create",
+          "description": "Add a browser-side ingestion utility that attempts to fetch the URL and extract readable text/metadata (title/headings where possible) using DOMParser and conservative heuristics; return structured results and error details for CORS/failure cases."
+        },
+        {
+          "path": "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+          "operation": "create",
+          "description": "Create the manual ingestion fallback UI (paste text/HTML, title, headings, product specs) shown when URL ingestion fails. Use shadcn-ui Textarea/Input components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/ProjectIngestionStep.tsx",
+          "operation": "create",
+          "description": "Implement the ingestion step UI (status indicator for in-progress/success/failure) that uses ingestFromUrl; on failure, render ManualIngestionForm; persist an ingestionSource flag (e.g., 'url' vs 'manual') and show it in the project summary. Use shadcn-ui Alert/Badge where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/types.ts",
+          "operation": "modify",
+          "description": "Extend frontend project types to include ingestion payload fields (extracted/pasted text and key elements) and an ingestionSource indicator."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the ingestion step into the project workflow after Create Project (single-page stepper or internal routing), ensuring the user can proceed with either successful URL ingestion or manual paste."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Competitor pricing entries per project with min/avg/max comparisons and positioning/suggested range used in generation.",
+      "acceptanceCriteria": [
+        "User can add/edit/remove competitor entries.",
+        "The app displays min/avg/max competitor prices and a suggested price range derived from the entered data.",
+        "The generated outputs include a section referencing the chosen positioning (e.g., value/premium) without naming competitors unless the user enables it."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/competitors/competitorPricing.ts",
+          "operation": "create",
+          "description": "Implement competitor pricing calculation helpers (min/avg/max, suggested price range, and positioning note derivation) with currency-aware formatting and defensive handling of missing/invalid values."
+        },
+        {
+          "path": "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+          "operation": "create",
+          "description": "Create UI to add/edit/remove competitor entries (name, optional URL, price, currency, notes) and a toggle to allow/disallow mentioning competitor names in outputs. Use shadcn-ui Table/Inputs/Buttons where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/types.ts",
+          "operation": "modify",
+          "description": "Extend frontend project types to store competitor entries, derived stats (min/avg/max), suggested range, positioning note, and a flag for whether competitor names may be referenced."
+        },
+        {
+          "path": "frontend/src/features/projects/ProjectCompetitorsStep.tsx",
+          "operation": "create",
+          "description": "Implement the competitor pricing step screen: renders CompetitorPricingForm and shows computed min/avg/max and suggested range/positioning note preview. Use shadcn-ui Card/Separator for structure. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the competitor pricing step into the project workflow (after ingestion, before generation) and ensure data flows into the generation step."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Deterministic, template-based generation of Shyla-branded SEO deliverables (English) with per-project brand voice settings and Product/Service schema toggle.",
+      "acceptanceCriteria": [
+        "A “Generate Content” action produces all deliverables in a single results view.",
+        "User can toggle Product vs Service schema and see the JSON-LD update.",
+        "User can customize brand voice settings (tone, audience, prohibited terms) per project and regenerated content reflects the settings.",
+        "No calls to third-party LLM/AI APIs are required for generation."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/generation/brandVoice.ts",
+          "operation": "create",
+          "description": "Define brand voice settings model (tone, audience, prohibited terms) and helpers to enforce prohibited terms filtering/replacement in generated outputs (deterministic rules, no AI)."
+        },
+        {
+          "path": "frontend/src/features/generation/templates.ts",
+          "operation": "create",
+          "description": "Create deterministic template functions that produce: SEO title options, meta description options, H1/H2 outline, description, features/benefits bullets, FAQs, and JSON-LD schema text; support Product vs Service toggle; incorporate URL ingestion data, notes, and competitor positioning without naming competitors unless enabled."
+        },
+        {
+          "path": "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+          "operation": "create",
+          "description": "Build per-project brand voice settings UI (tone, audience, prohibited terms) with a clear save/apply interaction. Use shadcn-ui form components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generation/GenerateContentPanel.tsx",
+          "operation": "create",
+          "description": "Implement the “Generate Content” action UI, including Product vs Service toggle and regeneration support when inputs/settings change; ensure generation is fully local/deterministic. Use shadcn-ui Button/Switch/RadioGroup components where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generation/GenerationResultsView.tsx",
+          "operation": "create",
+          "description": "Create the single results view that displays all deliverables in organized sections and reflects current schema toggle and brand voice settings. Use shadcn-ui Accordion/Tabs/Card for readability. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/types.ts",
+          "operation": "modify",
+          "description": "Extend frontend project types to include brand voice settings, schema type toggle (Product vs Service), and generated deliverables payload used by results/export views."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire generation step and results view into the workflow after competitor pricing; ensure the user can return to settings and regenerate; ensure all user-facing strings and generated templates are in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Export generated deliverables as clean HTML blocks, Markdown, and plain text with copy buttons and a Digify-friendly Export Package guide (no automation).",
+      "acceptanceCriteria": [
+        "Each generated block has a copy-to-clipboard button.",
+        "Export view provides separate tabs for HTML/Markdown/Plain Text.",
+        "Export view includes clear, generic instructions that do not require Digify API integration.",
+        "No automated login or direct publishing to Digify is implemented."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/export/formatters.ts",
+          "operation": "create",
+          "description": "Implement deterministic formatters to convert generated deliverables into (1) clean HTML blocks, (2) Markdown, and (3) plain text; ensure output is English and suitable for manual paste."
+        },
+        {
+          "path": "frontend/src/features/export/CopyBlock.tsx",
+          "operation": "create",
+          "description": "Create a reusable block component that shows formatted content with a one-click copy-to-clipboard button and copy success/error feedback. Use shadcn-ui Button/Toast (or equivalent) where available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/export/ExportPackageView.tsx",
+          "operation": "create",
+          "description": "Build an “Export Package” view with tabs for HTML/Markdown/Plain Text, listing exactly what to paste into Digify fields (Page Title, Meta Description, Main Content, FAQ) and including clear generic instructions; no Digify login/publishing. Use shadcn-ui Tabs components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/generation/GenerationResultsView.tsx",
+          "operation": "modify",
+          "description": "Add navigation/control to open the Export Package view from the results view, and ensure each deliverable section can be copied individually via CopyBlock. Use shadcn-ui buttons/links. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Export Package view into the app flow (reachable from results) without creating any Digify API integration or automation."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Internet Identity sign-in UX to gate saving/persistence; allow unauthenticated demo mode without saving.",
+      "acceptanceCriteria": [
+        "Unauthenticated users can use the app but are prompted to sign in to save.",
+        "Authenticated users see their project list and can access only their own projects."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Add a Login/Logout button using the existing Internet Identity hook pattern; on logout, clear cached app data (e.g., react-query cache). Use shadcn-ui Button styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Implement first-login name capture (user profile setup) modal that checks getCallerUserProfile and calls saveCallerUserProfile only when needed; prevent modal flash by following the component guidance. Use shadcn-ui Dialog components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/ProjectListView.tsx",
+          "operation": "create",
+          "description": "Create an authenticated project list screen that loads the signed-in user’s projects via backend calls and allows opening a project into the workflow; keep demo users in local-only mode without attempting to save. Use shadcn-ui List/Card components. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/projects/persistence.ts",
+          "operation": "create",
+          "description": "Add a small frontend persistence layer that (a) stores demo-mode drafts in local state only and (b) when authenticated, uses the existing actor (useActor) to load/save project meta/content/settings; handle authorization errors gracefully in the UI (no backend changes here)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Integrate authentication UI (LoginButton) into the app shell; gate “Save” actions behind authentication while allowing full generation/export in demo mode; add ProjectListView access for authenticated users and ensure cached project data is cleared on logout. Use the authorization component’s frontend guidance; verify usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Warm, neutral Shyla-friendly theme (no blue/purple) with consistent Tailwind-based typography/spacing across screens.",
+      "acceptanceCriteria": [
+        "All main screens (project creation, ingestion, competitor prices, generation results, export) share the same design system (colors, typography, component styling).",
+        "Theme is implemented using Tailwind and existing UI components without modifying immutable component sources."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global CSS variables and base styles used by Tailwind/shadcn theming to achieve a warm neutral palette (sand/ivory background, charcoal text, muted accent) and consistent typography; avoid blue/purple; do not modify any immutable ui component source files."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extension (if needed) to support warm neutral tokens (via existing CSS variables) and consistent typography/spacing utilities while keeping shadcn/ui compatibility."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout primitives (max width, spacing, headers, section cards) across all screens/steps so the theme is coherent and mobile-first without horizontal scrolling; use shadcn-ui components for consistent styling. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

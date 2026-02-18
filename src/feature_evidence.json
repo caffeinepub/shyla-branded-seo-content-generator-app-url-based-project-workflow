@@ -1,0 +1,158 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-responsive-web-app-mobile-first-that-lets-a-user-start-a-new-content-project-by-entering-a-target-page-url-for-the-shyla-website-and-optional-notes-product-service-name-target-city-market-primary-keyword-secondary-keywords",
+      "featureTitle": "Create a responsive web app (mobile-first) that lets a user start a new content project by entering a target page URL for the Shyla (شایلا) website and optional notes (product/service name, target city/market, primary keyword, secondary keywords).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/projects/NewProjectForm.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-content-ingestion-step-for-the-provided-url-attempt-to-retrieve-and-extract-readable-text-metadata-in-the-browser-if-fetching-is-blocked-e-g-cors-or-fails-provide-a-manual-fallback-where-the-user-can-paste-the-page-text-html-and-key-page-elements-title-headings-product-specs",
+      "featureTitle": "Implement a content ingestion step for the provided URL: attempt to retrieve and extract readable text/metadata in the browser; if fetching is blocked (e.g., CORS) or fails, provide a manual fallback where the user can paste the page text/HTML and key page elements (title, headings, product specs).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+        "frontend/src/features/ingestion/ingestFromUrl.ts",
+        "frontend/src/features/projects/ProjectIngestionStep.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-competitor-pricing-inputs-to-each-project-allow-the-user-to-enter-multiple-competitors-name-url-optional-price-currency-notes-provide-simple-comparisons-min-avg-max-and-a-suggested-price-range-and-positioning-note-that-can-be-used-in-the-generated-copy",
+      "featureTitle": "Add competitor pricing inputs to each project: allow the user to enter multiple competitors (name, URL optional, price, currency, notes). Provide simple comparisons (min/avg/max) and a suggested price range and positioning note that can be used in the generated copy.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+        "frontend/src/features/competitors/competitorPricing.ts",
+        "frontend/src/features/projects/ProjectCompetitorsStep.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-shyla-branded-seo-oriented-content-deliverables-for-each-project-using-deterministic-templates-and-user-inputs-no-external-ai-services-seo-title-options-meta-description-options-h1-h2-outline-product-service-description-features-benefits-bullets-faqs-and-a-json-ld-schema-block-product-or-service-depending-on-a-user-toggle-all-generated-text-must-be-in-the-shyla-brand-voice-configured-in-the-project-settings",
+      "featureTitle": "Generate Shyla-branded, SEO-oriented content deliverables for each project using deterministic templates and user inputs (no external AI services): SEO title options, meta description options, H1/H2 outline, product/service description, features/benefits bullets, FAQs, and a JSON-LD schema block (Product or Service depending on a user toggle). All generated text must be in the Shyla brand voice configured in the project settings.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+        "frontend/src/features/generation/GenerateContentPanel.tsx",
+        "frontend/src/features/generation/GenerationResultsView.tsx",
+        "frontend/src/features/generation/templates.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-digify-free-panel-friendly-export-formats-1-clean-html-blocks-for-title-sections-2-markdown-and-3-plain-text-include-one-click-copy-buttons-per-block-and-an-export-package-view-that-lists-exactly-what-to-paste-into-digify-fields-page-title-meta-description-main-content-faq",
+      "featureTitle": "Provide Digify (دیجی فای) free-panel friendly export formats: (1) clean HTML blocks for title/sections, (2) Markdown, and (3) plain text. Include one-click copy buttons per block and an “Export Package” view that lists exactly what to paste into Digify fields (Page Title, Meta Description, Main Content, FAQ).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/export/CopyBlock.tsx",
+        "frontend/src/features/export/ExportPackageView.tsx",
+        "frontend/src/features/export/formatters.ts",
+        "frontend/src/features/generation/GenerationResultsView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-internet-identity-sign-in-to-associate-saved-projects-with-a-user-principal-and-gate-project-persistence-behind-authentication-read-only-demo-mode-allowed-without-saving",
+      "featureTitle": "Add Internet Identity sign-in to associate saved projects with a user principal, and gate project persistence behind authentication (read-only demo mode allowed without saving).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/auth/LoginButton.tsx",
+        "frontend/src/features/auth/ProfileSetupModal.tsx",
+        "frontend/src/features/projects/ProjectListView.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-define-and-apply-a-coherent-visual-theme-suitable-for-a-professional-content-seo-tool-avoid-blue-purple-typography-hierarchy-spacing-and-a-warm-neutral-palette-e-g-sand-ivory-background-charcoal-text-muted-accent-apply-consistently-across-all-screens-and-components",
+      "featureTitle": "Define and apply a coherent visual theme suitable for a professional content/SEO tool (avoid blue/purple): typography hierarchy, spacing, and a warm neutral palette (e.g., sand/ivory background, charcoal text, muted accent). Apply consistently across all screens and components.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "frontend/src/index.css": "Global styles with warm neutral OKLCH color palette (sand/ivory backgrounds, charcoal text, terracotta primary) for light and dark modes, avoiding blue/purple tones.",
+  "frontend/src/App.tsx": "Main application component managing workflow state, authentication, project navigation, and rendering header/footer with Shyla branding.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, project CRUD, and content persistence with proper cache invalidation.",
+  "frontend/src/features/auth/LoginButton.tsx": "Internet Identity login/logout button component with loading states and error handling.",
+  "frontend/src/features/auth/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup that captures user name after authentication, preventing flash with proper loading checks.",
+  "frontend/src/features/projects/ProjectListView.tsx": "Project list screen showing user's saved projects with status badges, timestamps, and demo mode notice for unauthenticated users.",
+  "frontend/src/features/projects/ProjectWorkflow.tsx": "Workflow orchestrator component managing navigation between project creation, ingestion, competitor analysis, generation, and export steps.",
+  "frontend/src/features/projects/NewProjectForm.tsx": "Form for creating new projects with URL input, title, notes, and Product/Service toggle.",
+  "frontend/src/features/projects/ProjectIngestionStep.tsx": "Content ingestion step that attempts URL fetch and falls back to manual entry, tracking ingestion source.",
+  "frontend/src/features/projects/ProjectCompetitorsStep.tsx": "Competitor pricing analysis step with form for adding competitors and displaying min/avg/max statistics with positioning suggestions.",
+  "frontend/src/features/ingestion/ingestFromUrl.ts": "Browser-side URL content extraction utility using fetch and DOMParser to extract title, headings, and text with CORS error handling.",
+  "frontend/src/features/ingestion/ManualIngestionForm.tsx": "Fallback form for manual content entry when URL ingestion fails, accepting title, headings, and page text.",
+  "frontend/src/features/competitors/competitorPricing.ts": "Competitor pricing calculation utilities for min/avg/max stats, suggested price ranges, and positioning notes.",
+  "frontend/src/features/competitors/CompetitorPricingForm.tsx": "Form component for adding/removing competitor entries with pricing data and toggle for allowing competitor name mentions.",
+  "frontend/src/features/generation/templates.ts": "Deterministic template functions generating SEO content (titles, descriptions, headings, FAQs, schema) based on project data without external AI APIs.",
+  "frontend/src/features/generation/BrandVoiceSettingsForm.tsx": "Form for customizing brand voice settings including tone, audience, and prohibited terms filtering.",
+  "frontend/src/features/generation/GenerateContentPanel.tsx": "Main generation interface with schema type toggle, brand voice settings, generate button, and save functionality for authenticated users, now correctly importing and using ProjectStatus enum from backend.",
+  "frontend/src/features/generation/GenerationResultsView.tsx": "Accordion-based display of all generated content sections with copy buttons for each deliverable.",
+  "frontend/src/features/export/formatters.ts": "Content formatters converting generated content to HTML, Markdown, and plain text formats for export.",
+  "frontend/src/features/export/CopyBlock.tsx": "Reusable component displaying content with one-click copy-to-clipboard functionality and success feedback.",
+  "frontend/src/features/export/ExportPackageView.tsx": "Export view with tabbed interface for HTML/Markdown/Plain Text formats and Digify integration instructions."
+}

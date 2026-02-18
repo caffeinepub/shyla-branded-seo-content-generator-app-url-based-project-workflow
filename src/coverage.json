@@ -1,0 +1,265 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T09:42:04.348Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 8,
+    "implemented": 7,
+    "items": [
+      {
+        "id": "REQ-1",
+        "summary": "Create a responsive web app (mobile-first) that lets a user start a new content project by entering a target page URL for the Shyla (شایلا) website and optional notes (product/service name, target city/market, primary keyword, secondary keywords).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/projects/types.ts",
+          "frontend/src/features/projects/NewProjectForm.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/App.tsx",
+          "frontend/src/features/projects/NewProjectForm.tsx"
+        ]
+      },
+      {
+        "id": "REQ-2",
+        "summary": "Implement a content ingestion step for the provided URL: attempt to retrieve and extract readable text/metadata in the browser; if fetching is blocked (e.g., CORS) or fails, provide a manual fallback where the user can paste the page text/HTML and key page elements (title, headings, product specs).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/ingestion/ingestFromUrl.ts",
+          "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+          "frontend/src/features/projects/ProjectIngestionStep.tsx",
+          "frontend/src/features/projects/types.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/ingestion/ingestFromUrl.ts",
+          "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+          "frontend/src/features/projects/ProjectIngestionStep.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-3",
+        "summary": "Add competitor pricing inputs to each project: allow the user to enter multiple competitors (name, URL optional, price, currency, notes). Provide simple comparisons (min/avg/max) and a suggested price range and positioning note that can be used in the generated copy.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/competitors/competitorPricing.ts",
+          "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+          "frontend/src/features/projects/types.ts",
+          "frontend/src/features/projects/ProjectCompetitorsStep.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/competitors/competitorPricing.ts",
+          "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+          "frontend/src/features/projects/ProjectCompetitorsStep.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-4",
+        "summary": "Generate Shyla-branded, SEO-oriented content deliverables for each project using deterministic templates and user inputs (no external AI services): SEO title options, meta description options, H1/H2 outline, product/service description, features/benefits bullets, FAQs, and a JSON-LD schema block (Product or Service depending on a user toggle). All generated text must be in the Shyla brand voice configured in the project settings.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/generation/brandVoice.ts",
+          "frontend/src/features/generation/templates.ts",
+          "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+          "frontend/src/features/generation/GenerateContentPanel.tsx",
+          "frontend/src/features/generation/GenerationResultsView.tsx",
+          "frontend/src/features/projects/types.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/generation/templates.ts",
+          "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+          "frontend/src/features/generation/GenerateContentPanel.tsx",
+          "frontend/src/features/generation/GenerationResultsView.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-5",
+        "summary": "Provide Digify (دیجی فای) free-panel friendly export formats: (1) clean HTML blocks for title/sections, (2) Markdown, and (3) plain text. Include one-click copy buttons per block and an “Export Package” view that lists exactly what to paste into Digify fields (Page Title, Meta Description, Main Content, FAQ).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/export/formatters.ts",
+          "frontend/src/features/export/CopyBlock.tsx",
+          "frontend/src/features/export/ExportPackageView.tsx",
+          "frontend/src/features/generation/GenerationResultsView.tsx",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/export/formatters.ts",
+          "frontend/src/features/export/CopyBlock.tsx",
+          "frontend/src/features/export/ExportPackageView.tsx",
+          "frontend/src/features/generation/GenerationResultsView.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-6",
+        "summary": "Persist projects and generated outputs in the Motoko backend so users can return later: store project metadata, ingestion text, competitor entries, brand settings, generated deliverables, and timestamps. Support listing projects, viewing a project, updating inputs, and regenerating outputs.",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-7",
+        "summary": "Add Internet Identity sign-in to associate saved projects with a user principal, and gate project persistence behind authentication (read-only demo mode allowed without saving).",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/features/auth/LoginButton.tsx",
+          "frontend/src/features/auth/ProfileSetupModal.tsx",
+          "frontend/src/features/projects/ProjectListView.tsx",
+          "frontend/src/features/projects/persistence.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/features/auth/LoginButton.tsx",
+          "frontend/src/features/auth/ProfileSetupModal.tsx",
+          "frontend/src/features/projects/ProjectListView.tsx",
+          "frontend/src/App.tsx"
+        ]
+      },
+      {
+        "id": "REQ-8",
+        "summary": "Define and apply a coherent visual theme suitable for a professional content/SEO tool (avoid blue/purple): typography hierarchy, spacing, and a warm neutral palette (e.g., sand/ivory background, charcoal text, muted accent). Apply consistently across all screens and components.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/index.css",
+          "frontend/tailwind.config.js",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/authorization/MixinAuthorization.mo",
+    "backend/authorization/access-control.mo",
+    "backend/main.mo",
+    "build-request.json",
+    "build-template/Dockerfile",
+    "build-template/LICENSE",
+    "build-template/README.md",
+    "build-template/deploy.sh",
+    "build-template/icp.yaml",
+    "build-template/package.json",
+    "build-template/pnpm-lock.yaml",
+    "build-template/pnpm-workspace.yaml",
+    "build-template/scripts/prune-unused-images.js",
+    "build-template/scripts/resize-images.js",
+    "build-template/src/backend/canister.yaml",
+    "build-template/src/backend/system-idl/aaaaa-aa.did",
+    "build-template/src/frontend/canister.yaml",
+    "build-template/src/frontend/components.json",
+    "build-template/src/frontend/env.json",
+    "build-template/src/frontend/eslint-rules/no-bigint-in-query-keys.js",
+    "build-template/src/frontend/eslint-rules/require-internet-identity-provider.js",
+    "build-template/src/frontend/eslint.config.js",
+    "build-template/src/frontend/package.json",
+    "build-template/src/frontend/postcss.config.js",
+    "build-template/src/frontend/src/components/ui/accordion.tsx",
+    "build-template/src/frontend/src/components/ui/alert-dialog.tsx",
+    "build-template/src/frontend/src/components/ui/alert.tsx",
+    "build-template/src/frontend/src/components/ui/aspect-ratio.tsx",
+    "build-template/src/frontend/src/components/ui/avatar.tsx",
+    "build-template/src/frontend/src/components/ui/badge.tsx",
+    "build-template/src/frontend/src/components/ui/breadcrumb.tsx",
+    "build-template/src/frontend/src/components/ui/button.tsx",
+    "build-template/src/frontend/src/components/ui/calendar.tsx",
+    "build-template/src/frontend/src/components/ui/card.tsx",
+    "build-template/src/frontend/src/components/ui/carousel.tsx",
+    "build-template/src/frontend/src/components/ui/chart.tsx",
+    "build-template/src/frontend/src/components/ui/checkbox.tsx",
+    "build-template/src/frontend/src/components/ui/collapsible.tsx",
+    "build-template/src/frontend/src/components/ui/command.tsx",
+    "build-template/src/frontend/src/components/ui/context-menu.tsx",
+    "build-template/src/frontend/src/components/ui/dialog.tsx",
+    "build-template/src/frontend/src/components/ui/drawer.tsx",
+    "build-template/src/frontend/src/components/ui/dropdown-menu.tsx",
+    "build-template/src/frontend/src/components/ui/form.tsx",
+    "build-template/src/frontend/src/components/ui/hover-card.tsx",
+    "build-template/src/frontend/src/components/ui/input-otp.tsx",
+    "build-template/src/frontend/src/components/ui/input.tsx",
+    "build-template/src/frontend/src/components/ui/label.tsx",
+    "build-template/src/frontend/src/components/ui/menubar.tsx",
+    "build-template/src/frontend/src/components/ui/navigation-menu.tsx",
+    "build-template/src/frontend/src/components/ui/pagination.tsx",
+    "build-template/src/frontend/src/components/ui/popover.tsx",
+    "build-template/src/frontend/src/components/ui/progress.tsx",
+    "build-template/src/frontend/src/components/ui/radio-group.tsx",
+    "build-template/src/frontend/src/components/ui/resizable.tsx",
+    "build-template/src/frontend/src/components/ui/scroll-area.tsx",
+    "build-template/src/frontend/src/components/ui/select.tsx",
+    "build-template/src/frontend/src/components/ui/separator.tsx",
+    "build-template/src/frontend/src/components/ui/sheet.tsx",
+    "build-template/src/frontend/src/components/ui/sidebar.tsx",
+    "build-template/src/frontend/src/components/ui/skeleton.tsx",
+    "build-template/src/frontend/src/components/ui/slider.tsx",
+    "build-template/src/frontend/src/components/ui/sonner.tsx",
+    "build-template/src/frontend/src/components/ui/switch.tsx",
+    "build-template/src/frontend/src/components/ui/table.tsx",
+    "build-template/src/frontend/src/components/ui/tabs.tsx",
+    "build-template/src/frontend/src/components/ui/textarea.tsx",
+    "build-template/src/frontend/src/components/ui/toggle-group.tsx",
+    "build-template/src/frontend/src/components/ui/toggle.tsx",
+    "build-template/src/frontend/src/components/ui/tooltip.tsx",
+    "build-template/src/frontend/src/hooks/use-mobile.tsx",
+    "build-template/src/frontend/src/lib/utils.ts",
+    "build-template/src/frontend/tsconfig.json",
+    "build-template/src/frontend/vite.config.js",
+    "build-template/tsconfig.json",
+    "caffeine.lock.json",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/config.ts",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/features/auth/LoginButton.tsx",
+    "frontend/src/features/auth/ProfileSetupModal.tsx",
+    "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+    "frontend/src/features/competitors/competitorPricing.ts",
+    "frontend/src/features/export/CopyBlock.tsx",
+    "frontend/src/features/export/ExportPackageView.tsx",
+    "frontend/src/features/export/formatters.ts",
+    "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+    "frontend/src/features/generation/GenerateContentPanel.tsx",
+    "frontend/src/features/generation/GenerationResultsView.tsx",
+    "frontend/src/features/generation/templates.ts",
+    "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+    "frontend/src/features/ingestion/ingestFromUrl.ts",
+    "frontend/src/features/projects/NewProjectForm.tsx",
+    "frontend/src/features/projects/ProjectCompetitorsStep.tsx",
+    "frontend/src/features/projects/ProjectIngestionStep.tsx",
+    "frontend/src/features/projects/ProjectListView.tsx",
+    "frontend/src/features/projects/ProjectWorkflow.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/ui-summary.json",
+    "frontend/src/utils/StorageClient.ts",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

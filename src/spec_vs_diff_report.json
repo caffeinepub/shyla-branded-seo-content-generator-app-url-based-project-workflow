@@ -1,0 +1,121 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-11T09:42:04.345Z",
+  "summary": "Diff adds a new Shyla SEO project workflow UI (create→ingest→competitors→generate→export), deterministic template-based generation, URL ingestion with manual fallback, competitor pricing stats, copy-to-clipboard exports, and a Motoko backend with authorization and profile/project storage primitives. Several requirements are only partially met, especially around persistence scope, brand-voice influence on generation, and export field breakdown.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Home screen includes URL input plus optional notes fields for product/service name, target city/market, primary keyword, secondary keywords (as explicit fields).",
+      "reason": "New project creation UI only shows URL, optional title, and a single freeform notes textarea, but no explicit fields for the requested structured inputs (product/service name, city/market, primary/secondary keywords).",
+      "evidence": [
+        "frontend/src/features/projects/NewProjectForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Generated text must reflect per-project brand voice settings (tone, audience, prohibited terms) when (re)generating content.",
+      "reason": "Brand voice settings UI exists, but generation uses `generateContent(project, schemaType)` without passing the updated `brandVoice` state; `brandVoice` is only written back to the project *after* generation, so changes may not affect generated output.",
+      "evidence": [
+        "frontend/src/features/generation/GenerateContentPanel.tsx",
+        "frontend/src/features/generation/templates.ts",
+        "frontend/src/features/generation/BrandVoiceSettingsForm.tsx"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "requirement": "Export Package view lists exactly what to paste into Digify fields including a separate FAQ block (Page Title, Meta Description, Main Content, FAQ).",
+      "reason": "Export view evidence shows separate blocks for Page Title, Meta Description, Main Content (HTML), and JSON-LD Schema; a dedicated FAQ block is not shown in the provided portion, and FAQs appear embedded into the main content formatter output instead.",
+      "evidence": [
+        "frontend/src/features/export/ExportPackageView.tsx",
+        "frontend/src/features/export/formatters.ts"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "requirement": "Persist full project inputs and outputs in Motoko backend: project metadata, ingestion text/metadata and source, competitor entries, brand settings, generated deliverables, timestamps; support create/list/open/update/delete and regeneration without losing stored outputs.",
+      "reason": "Backend `ProjectContent` structure (as shown) stores generated deliverables but does not include ingestion text/metadata/source, competitor entries, or brand voice settings; `ProjectMeta` also does not include URL/notes/ingestion info. Additionally, full CRUD (especially delete) and update of inputs is not evidenced in the truncated backend snippet.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Apply a warm neutral (sand/ivory/charcoal) coherent visual theme (avoid blue/purple) consistently across screens via Tailwind/theme tokens without modifying immutable UI components.",
+      "reason": "Components use generic theme tokens (e.g., `bg-background`, `text-foreground`, `bg-primary`) but the diff summary does not show any Tailwind/theme configuration that defines the requested warm neutral palette or confirms avoiding blue/purple across the app.",
+      "evidence": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/projects/ProjectListView.tsx",
+        "frontend/src/features/projects/NewProjectForm.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile creation/setup flow (name prompt) stored in backend.",
+      "reason": "BuildRequest does not ask for user profiles or profile setup; only Internet Identity sign-in for associating projects.",
+      "evidence": [
+        "frontend/src/features/auth/ProfileSetupModal.tsx",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Backend role/permission system with admin checks and authorization mixin.",
+      "reason": "Requirements mention associating projects with user principal and gating persistence, but do not request an admin/permission framework or profile access permissions.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Extra generated content fields and structures (inbound/outbound links, guarantees, proof elements, experience points, product variants) beyond specified deliverables.",
+      "reason": "REQ-4 specifies specific deliverables (SEO titles, meta, H1/H2 outline, description, features/benefits, FAQs, JSON-LD). The backend adds additional SEO/content fields not requested.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Including JSON-LD `<script type=\"application/ld+json\">` inside the HTML export main content formatter.",
+      "reason": "REQ-5 asks for export blocks and instructions; it does not specify embedding schema script into the main HTML content block (and the export view already provides a separate JSON-LD section).",
+      "evidence": [
+        "frontend/src/features/export/formatters.ts",
+        "frontend/src/features/export/ExportPackageView.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/features/auth/LoginButton.tsx",
+    "frontend/src/features/auth/ProfileSetupModal.tsx",
+    "frontend/src/features/competitors/CompetitorPricingForm.tsx",
+    "frontend/src/features/competitors/competitorPricing.ts",
+    "frontend/src/features/export/CopyBlock.tsx",
+    "frontend/src/features/export/ExportPackageView.tsx",
+    "frontend/src/features/export/formatters.ts",
+    "frontend/src/features/generation/BrandVoiceSettingsForm.tsx",
+    "frontend/src/features/generation/GenerateContentPanel.tsx",
+    "frontend/src/features/generation/GenerationResultsView.tsx",
+    "frontend/src/features/generation/templates.ts",
+    "frontend/src/features/ingestion/ManualIngestionForm.tsx",
+    "frontend/src/features/ingestion/ingestFromUrl.ts",
+    "frontend/src/features/projects/NewProjectForm.tsx",
+    "frontend/src/features/projects/ProjectCompetitorsStep.tsx",
+    "frontend/src/features/projects/ProjectIngestionStep.tsx",
+    "frontend/src/features/projects/ProjectListView.tsx",
+    "frontend/src/features/projects/ProjectWorkflow.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
